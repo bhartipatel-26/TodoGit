@@ -1,4 +1,4 @@
-@model IEnumerable<TodoGit.Models.Todo>
+@* @model IEnumerable<TodoGit.Models.Todo>
 
 <h2>Todo List</h2>
 
@@ -17,4 +17,143 @@
             </td>
         </tr>
     }
-</table>
+</table> *@
+
+@model IEnumerable<TodoGit.Models.Todo>
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .todo-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
+
+    .todo-card {
+        width: 700px;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .todo-title {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .todo-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .todo-input {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    .add-btn {
+        background: #0d6efd;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .add-btn:hover {
+        background: #0b5ed7;
+    }
+
+    .todo-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .todo-table th {
+        background: #343a40;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .todo-table td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .todo-table tr:hover {
+        background: #f8f9fa;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+        background: #bb2d3b;
+    }
+
+    .empty-row {
+        text-align: center;
+        color: gray;
+        padding: 20px;
+    }
+</style>
+
+<div class="todo-wrapper">
+    <div class="todo-card">
+        <h2 class="todo-title">My Todo List</h2>
+
+        <form asp-action="Create" method="post" class="todo-form">
+            <input type="text" name="taskName" class="todo-input" placeholder="Enter new task..." required />
+            <button type="submit" class="add-btn">Add</button>
+        </form>
+
+        <table class="todo-table">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TaskName</td>
+                            <td>
+                                <a asp-action="Delete" asp-route-id="@item.Id"
+                                   class="delete-btn"
+                                   onclick="return confirm('Are you sure to delete this task?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="empty-row">No tasks available</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
