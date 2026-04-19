@@ -1,0 +1,20 @@
+@model IEnumerable<TodoGit.Models.Todo>
+
+<h2>Todo List</h2>
+
+<form asp-action="Create" method="post">
+    <input type="text" name="taskName" placeholder="Enter task" />
+    <button type="submit">Add</button>
+</form>
+
+<table>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.TaskName</td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>
