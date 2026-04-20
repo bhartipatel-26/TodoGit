@@ -39,5 +39,29 @@ namespace TodoGit.Controllers
 
             return RedirectToAction("Index");
         }
+        public IActionResult Edit(int id)
+{
+    var todo = _context.Todos.Find(id);
+
+    if (todo == null)
+    {
+        return NotFound();
+    }
+
+    return View(todo);
+}
+
+[HttpPost]
+public IActionResult Edit(Todo todo)
+{
+    if (ModelState.IsValid)
+    {
+        _context.Todos.Update(todo);
+        _context.SaveChanges();
+        return RedirectToAction("Index");
+    }
+
+    return View(todo);
+}
     }
 }

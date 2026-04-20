@@ -1,0 +1,40 @@
+@model TodoGit.Models.Todo
+
+<style>
+    .edit-card {
+        width: 500px;
+        margin: 50px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .edit-input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    .save-btn {
+        background: green;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="edit-card">
+    <h2>Edit Todo</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <input asp-for="TaskName" class="edit-input" />
+
+        <button type="submit" class="save-btn">Update</button>
+    </form>
+</div>

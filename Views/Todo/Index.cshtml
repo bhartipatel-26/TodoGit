@@ -135,9 +135,11 @@
                 {
                     @foreach (var item in Model)
                     {
+                        
                         <tr>
                             <td>@item.TaskName</td>
                             <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="add-btn">Edit</a>
                                 <a asp-action="Delete" asp-route-id="@item.Id"
                                    class="delete-btn"
                                    onclick="return confirm('Are you sure to delete this task?')">

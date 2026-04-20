@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TodoGit")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18aca05e41238d0bf93e0bff108b4f62191ae337")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0371429b7e1009c849fb30a2526d32e864b8d4af")]
 [assembly: System.Reflection.AssemblyProductAttribute("TodoGit")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TodoGit")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
